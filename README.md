@@ -19,9 +19,40 @@ VR modes are flat screen, 180°, and 360° (equirectangular or equi-angular cube
 
 - To run the application, start Godot, import the project and click `run`.
 
-To reate a standalone executable, follow this [Exporting projects](https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html) Tutorial. 
+To create a standalone executable, follow this [Exporting projects](https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html) tutorial.
 
-Binary distribution coming soon...
+## Linux release build (single-file executable)
+
+This repository now includes `build_release_linux.sh` to export release binaries for Linux.
+
+### Requirements
+
+- Godot 4.3+ with export templates installed
+- FFmpeg addon and shared libraries as described above
+
+### Build x86_64 release
+
+```bash
+./build_release_linux.sh
+```
+
+Output:
+
+- `dist/linux/vr-media-player-x86_64`
+
+This binary is exported with embedded PCK (`binary_format/embed_pck=true`), so end users can download a single executable file.
+
+### Optional: build arm64 release
+
+If you add an arm64 export preset (default name: `Linux ARM64`) to `export_presets.cfg`, you can also build it with:
+
+```bash
+./build_release_linux.sh --arm64
+```
+
+Output (if preset exists):
+
+- `dist/linux/vr-media-player-arm64`
 
 ## Screenshot
 ![Screenshot](screenshot.png)
